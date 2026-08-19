@@ -1,0 +1,25 @@
+# =============================================================================
+# Netlify — redirecionamentos (OPCIONAL / AVANÇADO)
+# =============================================================================
+# O site já funciona em QUALQUER hospedagem, sem nenhuma configuração extra,
+# porque existe um arquivo /whatsapp/index.html que faz o redirecionamento
+# pelo navegador (JavaScript) e já suporta mensagens diferentes por serviço
+# (?servico=google-ads, ?servico=recuperacao etc.).
+#
+# Este arquivo é só para quem quiser um redirecionamento 302 feito PELO
+# SERVIDOR da Netlify (mais rápido, não depende de JavaScript no navegador).
+# Ele é opcional: se você não mexer neste arquivo, o site continua
+# funcionando normalmente através do /whatsapp/index.html.
+#
+# COMO ATIVAR (opcional):
+#   1. Descomente (remova o "#" do início) as duas linhas abaixo.
+#   2. Isso faz a Netlify encaminhar "/whatsapp" para a função em
+#      /netlify/functions/whatsapp.js, que devolve um 302 real com a
+#      mensagem correta conforme "?servico=".
+#   3. Configure o número de WhatsApp na variável de ambiente
+#      WHATSAPP_NUMBER (painel da Netlify -> Site settings -> Environment
+#      variables) OU edite a constante no topo de
+#      /netlify/functions/whatsapp.js. Detalhes no README.
+#
+# /whatsapp   /.netlify/functions/whatsapp   200!
+# /whatsapp/  /.netlify/functions/whatsapp   200!

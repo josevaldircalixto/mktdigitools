@@ -1,0 +1,7 @@
+# Configuração da Netlify (opcional).
+# Necessário apenas se você ativar a função em /netlify/functions/whatsapp.js
+# através das regras comentadas em /_redirects.
+
+[build]
+  publish = "."
+  functions = "netlify/functions"

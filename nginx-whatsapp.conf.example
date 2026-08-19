@@ -1,0 +1,35 @@
+# =============================================================================
+# Nginx — exemplo de configuração para o redirecionamento do WhatsApp
+# =============================================================================
+# Este arquivo é apenas uma REFERÊNCIA. Ele não é carregado automaticamente:
+# copie o trecho relevante para dentro do seu arquivo de configuração do
+# site (geralmente em /etc/nginx/sites-available/marketingdigitools.com.br).
+#
+# O site já funciona sem isto, através de /whatsapp/index.html.
+# Use este exemplo se você administra o próprio servidor Nginx e quer um
+# 302 real feito pelo servidor, incluindo mensagens diferentes por serviço.
+#
+# LEMBRETE: se o número mudar, troque aqui, em /assets/js/config.js e em
+# /whatsapp/index.html.
+# =============================================================================
+
+map $arg_servico $whatsapp_message {
+    default        "Ol%C3%A1!%20Vim%20pelo%20site%20da%20Marketing%20Digitools%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os.";
+    google-ads     "Ol%C3%A1!%20Vim%20pelo%20site%20da%20Marketing%20Digitools%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20gest%C3%A3o%20de%20Google%20Ads.";
+    trafego-pago   "Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20gest%C3%A3o%20de%20tr%C3%A1fego%20pago%20para%20o%20meu%20neg%C3%B3cio.";
+    recuperacao    "Ol%C3%A1!%20Preciso%20de%20ajuda%20para%20recuperar%20meu%20Perfil%20da%20Empresa%20no%20Google.";
+    otimizacao     "Ol%C3%A1!%20Gostaria%20de%20melhorar%20meu%20Perfil%20da%20Empresa%20no%20Google%20e%20aparecer%20melhor%20nas%20pesquisas%20locais.";
+    gerenciamento  "Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20gerenciamento%20mensal%20do%20meu%20Perfil%20da%20Empresa%20no%20Google.";
+    site           "Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20oferta%20de%20site%20profissional%20para%20clientes%20da%20Marketing%20Digitools.";
+    contato        "Ol%C3%A1!%20Preenchi%20o%20formul%C3%A1rio%20de%20contato%20do%20site%20e%20gostaria%20de%20conversar%20sobre%20os%20servi%C3%A7os.";
+}
+
+server {
+    # ... resto da sua configuração (server_name, ssl, root, etc.) ...
+
+    location = /whatsapp {
+        return 302 https://wa.me/595982054465?text=$whatsapp_message;
+    }
+
+    error_page 404 /404.html;
+}

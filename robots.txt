@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /whatsapp
+Disallow: /api/
+
+Sitemap: https://marketingdigitools.com.br/sitemap.xml

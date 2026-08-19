@@ -1,0 +1,12 @@
+{
+  "name": "Marketing Digitools",
+  "short_name": "Digitools",
+  "description": "Google Ads, Perfil da Empresa no Google e sites profissionais para negócios locais.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#12151c",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
