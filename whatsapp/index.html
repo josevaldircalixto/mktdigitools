@@ -60,7 +60,7 @@
       // Preserva UTM na mensagem, de forma discreta, quando presente.
       var utmSource = getParam("utm_source");
       if (utmSource) {
-        message += " (Origem: " + utmSource + ")";
+        message += "\n\n(Origem: " + utmSource + ")";
       }
 
       var url = "https://wa.me/" + number;
