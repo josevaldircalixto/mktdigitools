@@ -23,24 +23,25 @@ window.SITE_CONFIG = {
   // ---- WHATSAPP: edite apenas aqui ----
   whatsapp: {
     number: "595982054465", // ALTERE SOMENTE ESTE VALOR PARA TROCAR O NÚMERO
-    defaultMessage:
-      "Olá! Vim pelo site da Marketing Digitools e gostaria de saber mais sobre os serviços.",
-    // Mensagens específicas por intenção. A rota /whatsapp?servico=CHAVE
-    // usa a mensagem correspondente. Adicione novas chaves à vontade.
+    // Mensagem padrão: AGENDAR A ANÁLISE GRÁTIS. É usada por todos os
+    // botões do site, menos os de recuperação de perfil.
+    defaultMessage: [
+      "Olá, José! Quero agendar a análise grátis do meu perfil no Google.",
+      "",
+      "Nome da empresa: ",
+      "Cidade: ",
+      "Link do perfil: ",
+      "Melhor dia e horário: ",
+    ].join("\n"),
+    // Única exceção: /whatsapp?servico=recuperacao
     messagesByService: {
-      "google-ads":
-        "Olá! Vim pelo site da Marketing Digitools e gostaria de saber mais sobre a gestão de Google Ads.",
-      "trafego-pago":
-        "Olá! Gostaria de saber mais sobre a gestão de tráfego pago para o meu negócio.",
-      recuperacao:
-        "Olá! Preciso de ajuda para recuperar meu Perfil da Empresa no Google.",
-      otimizacao:
-        "Olá! Gostaria de melhorar meu Perfil da Empresa no Google e aparecer melhor nas pesquisas locais.",
-      gerenciamento:
-        "Olá! Gostaria de saber mais sobre o gerenciamento mensal do meu Perfil da Empresa no Google.",
-      site: "Olá! Gostaria de saber mais sobre a oferta de site profissional para clientes da Marketing Digitools.",
-      contato:
-        "Olá! Preenchi o formulário de contato do site e gostaria de conversar sobre os serviços.",
+      recuperacao: [
+        "Olá, José! Preciso de ajuda para recuperar meu Perfil da Empresa no Google.",
+        "",
+        "Nome da empresa: ",
+        "Cidade: ",
+        "O que aconteceu forneça detalhes: ",
+      ].join("\n"),
     },
   },
 
