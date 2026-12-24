@@ -3,6 +3,10 @@
 // Só é usada se você ativar as regras em /_redirects (veja aquele arquivo).
 // =============================================================================
 //
+// COMO FUNCIONA:
+//   - Sem parâmetro (ou com qualquer outro valor): agendar a ANÁLISE GRÁTIS.
+//   - ?servico=recuperacao: pedir a RECUPERAÇÃO do perfil.
+//
 // COMO TROCAR O NÚMERO DE WHATSAPP AQUI:
 //   Prefira configurar a variável de ambiente WHATSAPP_NUMBER no painel da
 //   Netlify (Site settings -> Environment variables). Se preferir editar o
@@ -10,32 +14,34 @@
 
 const FALLBACK_NUMBER = "595982054465";
 
-const DEFAULT_MESSAGE =
-  "Olá! Vim pelo site da Marketing Digitools e gostaria de saber mais sobre os serviços.";
+const ANALISE_GRATIS_MESSAGE = [
+  "Olá, José! Quero agendar a análise grátis do meu perfil no Google.",
+  "",
+  "Nome da empresa: ",
+  "Cidade: ",
+  "Link do perfil: ",
+  "Melhor dia e horário: ",
+].join("\n");
 
-const MESSAGES_BY_SERVICE = {
-  "google-ads":
-    "Olá! Vim pelo site da Marketing Digitools e gostaria de saber mais sobre a gestão de Google Ads.",
-  "trafego-pago":
-    "Olá! Gostaria de saber mais sobre a gestão de tráfego pago para o meu negócio.",
-  recuperacao: "Olá! Preciso de ajuda para recuperar meu Perfil da Empresa no Google.",
-  otimizacao:
-    "Olá! Gostaria de melhorar meu Perfil da Empresa no Google e aparecer melhor nas pesquisas locais.",
-  gerenciamento:
-    "Olá! Gostaria de saber mais sobre o gerenciamento mensal do meu Perfil da Empresa no Google.",
-  site: "Olá! Gostaria de saber mais sobre a oferta de site profissional para clientes da Marketing Digitools.",
-  contato:
-    "Olá! Preenchi o formulário de contato do site e gostaria de conversar sobre os serviços.",
-};
+const RECUPERACAO_MESSAGE = [
+  "Olá, José! Preciso de ajuda para recuperar meu Perfil da Empresa no Google.",
+  "",
+  "Nome da empresa: ",
+  "Cidade: ",
+  "O que aconteceu forneça detalhes: ",
+].join("\n");
 
 exports.handler = async function (event) {
   const number = process.env.WHATSAPP_NUMBER || FALLBACK_NUMBER;
   const params = event.queryStringParameters || {};
-  const servico = params.servico;
-  let message = (servico && MESSAGES_BY_SERVICE[servico]) || DEFAULT_MESSAGE;
+
+  let message =
+    params.servico === "recuperacao"
+      ? RECUPERACAO_MESSAGE
+      : ANALISE_GRATIS_MESSAGE;
 
   if (params.utm_source) {
-    message += ` (Origem: ${params.utm_source})`;
+    message += `\n\n(Origem: ${params.utm_source})`;
   }
 
   const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
